@@ -7,6 +7,14 @@ export class CartPage {
     await this.page.locator('[data-test="nav-cart"]').click();
   }
 
+  async setQuantity(productName: string, quantity: number): Promise<void> {
+    const qtyInput = this.page
+      .locator('tr', { hasText: productName })
+      .locator('[data-test="product-quantity"]');
+    await qtyInput.fill(String(quantity));
+    await qtyInput.press('Enter');
+  }
+
   async expectLine(productName: string, quantity: number): Promise<void> {
     const title = this.page.locator('[data-test="product-title"]', { hasText: productName });
     await expect(title).toHaveCount(1);
