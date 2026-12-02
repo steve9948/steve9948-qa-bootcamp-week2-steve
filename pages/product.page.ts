@@ -15,7 +15,7 @@ export class ProductPage {
   }
 
   async open(productName: string) {
-    await this.page.goto('https://practicesoftwaretesting.com/');
+    await this.page.goto('/');
     // Find the card by its visible name, not by a product ID that can change
     await this.page
       .locator('[data-test^="product-"]')
